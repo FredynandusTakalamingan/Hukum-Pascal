@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaya Pascal - Media Pembelajaran Interaktif</title>
+  <style>
+    :root{
+      --bg:#eef7ff;
+      --card:#ffffff;
+      --primary:#4da8ff;
+      --primary-dark:#1669a8;
+      --accent:#102f46;
+      --text:#1b3342;
+      --muted:#60798a;
+      --success:#1f9d55;
+      --warning:#d98a1c;
+      --danger:#d64545;
+      --shadow:0 10px 30px rgba(16, 63, 98, 0.12);
+      --radius:20px;
+      --transition:all .28s ease;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#e5f4ff 0%, #f2f9ff 45%, #fbfeff 100%);
+      color:var(--text);
+      line-height:1.65;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(77,168,255,.11), transparent 18%),
+        radial-gradient(circle at 88% 18%, rgba(22,105,168,.09), transparent 14%),
+        radial-gradient(circle at 25% 85%, rgba(77,168,255,.08), transparent 18%);
+      z-index:-1;
+    }
+
+    .container{
+      width:min(1140px, 92%);
+      margin:auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(238,247,255,.84);
+      border-bottom:1px solid rgba(22,105,168,.08);
+    }
+
+    .topbar-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:12px 0;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .brand-badge{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      box-shadow:var(--shadow);
+      font-size:1.2rem;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .nav-links a, .hero-actions a, button{
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      transition:var(--transition);
+    }
+
+    .nav-pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff;
+      color:var(--primary-dark);
+      font-weight:700;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+      font-size:.94rem;
+    }
+
+    .nav-pill:hover{
+      transform:translateY(-2px);
+      background:var(--primary-dark);
+      color:#fff;
+    }
+
+    .hero{
+      padding:42px 0 28px;
+    }
+
+    .hero-card{
+      background:linear-gradient(135deg, rgba(77,168,255,.96), rgba(22,105,168,.97));
+      color:#fff;
+      border-radius:28px;
+      padding:36px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.12);
+    }
+
+    .hero-card::before{
+      width:220px;height:220px;right:-60px;top:-60px;
+    }
+    .hero-card::after{
+      width:160px;height:160px;left:-30px;bottom:-45px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:28px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:clamp(2rem, 5vw, 3.3rem);
+      line-height:1.1;
+    }
+
+    .hero p{
+      margin:0 0 20px;
+      max-width:720px;
+      font-size:1.05rem;
+      color:rgba(255,255,255,.93);
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-reset, .btn-top, .save-reflection-btn, .convert-btn{
+      padding:12px 18px;
+      border-radius:14px;
+      font-weight:700;
+      font-size:.98rem;
+    }
+
+    .btn-primary{
+      background:#fff;
+      color:var(--primary-dark);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 18px rgba(255,255,255,.22);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.15);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.24);
+    }
+
+    .btn-secondary:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,.22);
+    }
+
+    .hero-visual{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:240px;
+    }
+
+    .pascal-visual{
+      width:250px;
+      height:240px;
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+    }
+
+    .press-system{
+      position:relative;
+      width:220px;
+      height:210px;
+    }
+
+    .cylinder-left, .cylinder-right{
+      position:absolute;
+      bottom:0;
+      background:#dff3ff;
+      border:4px solid rgba(255,255,255,.78);
+      border-top:none;
+      overflow:hidden;
+      box-shadow:inset 0 0 18px rgba(255,255,255,.15);
+    }
+
+    .cylinder-left{
+      left:8px;
+      width:62px;
+      height:150px;
+      border-radius:0 0 20px 20px;
+    }
+
+    .cylinder-right{
+      right:8px;
+      width:96px;
+      height:180px;
+      border-radius:0 0 24px 24px;
+    }
+
+    .connector{
+      position:absolute;
+      bottom:0;
+      left:52px;
+      right:52px;
+      height:24px;
+      background:#dff3ff;
+      border-top:4px solid rgba(255,255,255,.78);
+      border-bottom:4px solid rgba(255,255,255,.78);
+    }
+
+    .fluid{
+      position:absolute;
+      left:0;right:0;bottom:0;
+      background:linear-gradient(180deg,#9ce0ff,#39a9ef);
+    }
+
+    .fluid.left{height:72%}
+    .fluid.right{height:72%}
+    .fluid.connector{height:100%}
+
+    .piston{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      height:18px;
+      background:#102f46;
+      border-radius:10px;
+      box-shadow:0 6px 14px rgba(0,0,0,.14);
+    }
+
+    .piston.left{
+      width:74px;
+      top:28px;
+    }
+
+    .piston.right{
+      width:108px;
+      top:14px;
+    }
+
+    .rod{
+      position:absolute;
+      width:10px;
+      background:rgba(255,255,255,.85);
+      border-radius:8px;
+      left:50%;
+      transform:translateX(-50%);
+      top:-28px;
+    }
+
+    .rod.left{height:58px}
+    .rod.right{height:42px}
+
+    .load{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:-62px;
+      width:58px;
+      height:34px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+
+    .load.left{
+      background:#fff;
+      color:var(--primary-dark);
+      font-size:.94rem;
+    }
+
+    .load.right{
+      background:rgba(255,255,255,.22);
+      color:#fff;
+      width:72px;
+    }
+
+    .section{
+      padding:18px 0;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(77,168,255,.08);
+      transition:var(--transition);
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 36px rgba(16, 63, 98, 0.15);
+    }
+
+    .section-title{
+      margin:0 0 8px;
+      font-size:clamp(1.4rem, 3vw, 2rem);
+      color:var(--accent);
+    }
+
+    .section-subtitle{
+      margin:0 0 20px;
+      color:var(--muted);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .mini-card{
+      background:linear-gradient(180deg,#f8fcff,#eef7ff);
+      border:1px solid rgba(77,168,255,.12);
+      border-radius:18px;
+      padding:18px;
+      height:100%;
+    }
+
+    .mini-card h3{
+      margin-top:0;
+      margin-bottom:8px;
+      color:var(--primary-dark);
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(77,168,255,.12);
+      color:var(--primary-dark);
+      font-size:.88rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .formula-box{
+      background:linear-gradient(135deg,#102f46,#1669a8);
+      color:#fff;
+      border-radius:20px;
+      padding:24px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      margin:18px 0 12px;
+    }
+
+    .formula{
+      font-size:clamp(1.5rem, 5vw, 2.7rem);
+      font-weight:700;
+      letter-spacing:1px;
+      margin:8px 0;
+    }
+
+    .formula-desc{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:16px;
+      text-align:left;
+    }
+
+    .formula-item{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.12);
+      padding:12px 14px;
+      border-radius:14px;
+    }
+
+    ul.clean{
+      padding-left:18px;
+      margin-bottom:0;
+    }
+
+    .example-list{
+      display:grid;
+      gap:14px;
+    }
+
+    .example-item{
+      padding:18px;
+      border-radius:16px;
+      background:#f8fcff;
+      border-left:6px solid var(--primary);
+      box-shadow:0 6px 18px rgba(0,0,0,.04);
+    }
+
+    .example-item h4{
+      margin:0 0 8px;
+      color:var(--primary-dark);
+      font-size:1.04rem;
+    }
+
+    .sim-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .sim-panel{
+      background:linear-gradient(180deg,#f9fdff,#eef7ff);
+      border-radius:18px;
+      padding:18px;
+      border:1px solid rgba(77,168,255,.12);
+    }
+
+    .machine-wrap{
+      min-height:390px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .machine{
+      width:min(360px, 100%);
+      height:320px;
+      position:relative;
+    }
+
+    .hydraulic-left, .hydraulic-right{
+      position:absolute;
+      bottom:20px;
+      background:#dff3ff;
+      border:5px solid var(--primary-dark);
+      border-top:none;
+      overflow:hidden;
+      box-shadow:inset 0 0 20px rgba(22,105,168,.10);
+    }
+
+    .hydraulic-left{
+      left:18px;
+      width:90px;
+      height:180px;
+      border-radius:0 0 24px 24px;
+    }
+
+    .hydraulic-right{
+      right:18px;
+      width:140px;
+      height:230px;
+      border-radius:0 0 26px 26px;
+    }
+
+    .hydraulic-connector{
+      position:absolute;
+      left:100px;
+      right:140px;
+      bottom:20px;
+      height:30px;
+      background:#dff3ff;
+      border-top:5px solid var(--primary-dark);
+      border-bottom:5px solid var(--primary-dark);
+    }
+
+    .liquid{
+      position:absolute;
+      left:0;right:0;bottom:0;
+      background:linear-gradient(180deg,#9be4ff,#3db2f3);
+      transition:height .35s ease;
+    }
+
+    .liquid.left{height:74%}
+    .liquid.right{height:74%}
+    .liquid.connector{height:100%}
+
+    .sim-piston{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      background:#102f46;
+      border-radius:12px;
+      box-shadow:0 10px 18px rgba(0,0,0,.14);
+      transition:transform .35s ease, top .35s ease;
+    }
+
+    .sim-piston.left{
+      width:104px;
+      height:20px;
+      top:46px;
+    }
+
+    .sim-piston.right{
+      width:156px;
+      height:20px;
+      top:22px;
+    }
+
+    .sim-rod{
+      position:absolute;
+      width:12px;
+      background:#0d2434;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:8px;
+    }
+
+    .sim-rod.left{
+      top:-44px;
+      height:72px;
+    }
+
+    .sim-rod.right{
+      top:-38px;
+      height:60px;
+    }
+
+    .force-block{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:-88px;
+      min-width:80px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:#fff;
+      color:var(--primary-dark);
+      text-align:center;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      font-size:.94rem;
+    }
+
+    .output-block{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:-84px;
+      min-width:100px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      text-align:center;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      font-size:.94rem;
+    }
+
+    .arrow{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      color:#fff;
+      font-size:1.2rem;
+      top:-22px;
+      font-weight:700;
+    }
+
+    .range-group{
+      margin-bottom:18px;
+    }
+
+    .range-group label{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-weight:700;
+      color:var(--accent);
+      margin-bottom:8px;
+      flex-wrap:wrap;
+    }
+
+    input[type="range"], input[type="number"], select{
+      width:100%;
+      accent-color:var(--primary-dark);
+      cursor:pointer;
+      font:inherit;
+    }
+
+    input[type="number"], select{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(77,168,255,.22);
+      background:#fff;
+      color:var(--text);
+      outline:none;
+    }
+
+    input[type="number"]:focus, select:focus{
+      border-color:var(--primary-dark);
+      box-shadow:0 0 0 4px rgba(77,168,255,.12);
+    }
+
+    .result-box{
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .result-item{
+      background:#fff;
+      border-radius:16px;
+      padding:14px 16px;
+      border:1px solid rgba(77,168,255,.12);
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .result-item strong{
+      color:var(--primary-dark);
+    }
+
+    .status{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:.92rem;
+    }
+
+    .status.low{
+      background:rgba(31,157,85,.12);
+      color:var(--success);
+    }
+    .status.medium{
+      background:rgba(217,138,28,.16);
+      color:#a26600;
+    }
+    .status.high{
+      background:rgba(214,69,69,.12);
+      color:var(--danger);
+    }
+
+    .sim-note{
+      margin-top:14px;
+      padding:14px 16px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid rgba(77,168,255,.12);
+      color:var(--muted);
+    }
+
+    .converter-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .converter-box{
+      background:#f8fcff;
+      border-radius:18px;
+      padding:18px;
+      border:1px solid rgba(77,168,255,.14);
+    }
+
+    .converter-box h3{
+      margin-top:0;
+      color:var(--primary-dark);
+    }
+
+    .converter-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .converter-result{
+      margin-top:14px;
+      padding:14px 16px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid rgba(77,168,255,.15);
+      font-weight:700;
+      color:var(--primary-dark);
+      word-break:break-word;
+    }
+
+    .question-card{
+      background:#f8fcff;
+      border:1px solid rgba(77,168,255,.14);
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+
+    .question-card h3{
+      margin-top:0;
+      color:var(--primary-dark);
+    }
+
+    .steps{
+      display:grid;
+      gap:10px;
+    }
+
+    .step{
+      background:#fff;
+      border-left:5px solid var(--primary);
+      border-radius:12px;
+      padding:12px 14px;
+    }
+
+    .quiz-wrap{
+      display:grid;
+      gap:18px;
+    }
+
+    .quiz-progress{
+      width:100%;
+      height:16px;
+      background:#e4f1fb;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(77,168,255,.15);
+    }
+
+    .quiz-progress-bar{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,var(--primary),var(--primary-dark));
+      transition:width .3s ease;
+    }
+
+    .quiz-badges{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:700;
+      font-size:.95rem;
+    }
+
+    .quiz-card{
+      background:#f8fcff;
+      border-radius:20px;
+      padding:22px;
+      border:1px solid rgba(77,168,255,.15);
+    }
+
+    .quiz-options{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .option-btn{
+      width:100%;
+      text-align:left;
+      padding:14px 16px;
+      border-radius:14px;
+      background:#fff;
+      color:var(--text);
+      border:1px solid rgba(77,168,255,.18);
+      font-size:1rem;
+      font-weight:600;
+    }
+
+    .option-btn:hover:not(:disabled){
+      transform:translateY(-2px);
+      border-color:var(--primary-dark);
+      background:#f1faff;
+    }
+
+    .option-btn.correct{
+      background:rgba(31,157,85,.1);
+      border-color:rgba(31,157,85,.45);
+      color:var(--success);
+    }
+
+    .option-btn.wrong{
+      background:rgba(214,69,69,.08);
+      border-color:rgba(214,69,69,.3);
+      color:var(--danger);
+    }
+
+    .option-btn:disabled{
+      cursor:not-allowed;
+      opacity:1;
+    }
+
+    .feedback{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:700;
+      display:none;
+    }
+
+    .feedback.show{display:block}
+    .feedback.success{
+      background:rgba(31,157,85,.12);
+      color:var(--success);
+    }
+    .feedback.error{
+      background:rgba(214,69,69,.1);
+      color:var(--danger);
+    }
+
+    .next-btn, .btn-reset{
+      background:var(--primary-dark);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:14px;
+      font-weight:700;
+      margin-top:16px;
+    }
+
+    .btn-reset{
+      background:var(--accent);
+    }
+
+    .next-btn:hover, .btn-reset:hover, .btn-top:hover, .save-reflection-btn:hover, .convert-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 18px rgba(22,105,168,.18);
+    }
+
+    .score-box{
+      display:none;
+      background:linear-gradient(135deg,#f5fcff,#e9f6ff);
+      border:1px solid rgba(77,168,255,.15);
+      border-radius:20px;
+      padding:22px;
+      margin-top:14px;
+      text-align:center;
+    }
+
+    .score-box.show{display:block}
+
+    .score-number{
+      font-size:clamp(2.2rem, 5vw, 3rem);
+      color:var(--primary-dark);
+      margin:10px 0;
+      font-weight:800;
+    }
+
+    .reflection-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .reflection-box{
+      background:#f8fcff;
+      border-radius:18px;
+      padding:18px;
+      border:1px solid rgba(77,168,255,.14);
+    }
+
+    .reflection-box h3{
+      margin-top:0;
+      color:var(--primary-dark);
+    }
+
+    textarea{
+      width:100%;
+      min-height:160px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(77,168,255,.25);
+      resize:vertical;
+      font:inherit;
+      color:var(--text);
+      background:#fff;
+      outline:none;
+      transition:var(--transition);
+    }
+
+    textarea:focus{
+      border-color:var(--primary-dark);
+      box-shadow:0 0 0 4px rgba(77,168,255,.12);
+    }
+
+    .reflection-status{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:12px;
+      background:rgba(31,157,85,.1);
+      color:var(--success);
+      font-weight:700;
+      display:none;
+    }
+
+    .summary-points{
+      display:grid;
+      gap:12px;
+    }
+
+    .summary-point{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#f8fcff;
+      padding:14px 16px;
+      border-radius:16px;
+      border:1px solid rgba(77,168,255,.14);
+    }
+
+    .summary-icon{
+      width:34px;height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      flex-shrink:0;
+      font-weight:700;
+    }
+
+    footer{
+      padding:24px 0 40px;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .btn-top{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:999;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      box-shadow:var(--shadow);
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .btn-top.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .small-note{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-4px)}
+    }
+
+    @media (max-width: 900px){
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .sim-grid,
+      .converter-grid,
+      .reflection-grid{
+        grid-template-columns:1fr;
+      }
+
+      .formula-desc{
+        grid-template-columns:1fr;
+      }
+
+      .hero-card{
+        padding:28px 22px;
+      }
+    }
+
+    @media (max-width: 600px){
+      .card{padding:22px 18px}
+      .topbar-inner{justify-content:center}
+      .hero-actions,.nav-links{justify-content:center}
+      .hero-visual{min-height:210px}
+      .converter-row{grid-template-columns:1fr}
+      .machine{height:340px}
+      .hydraulic-left{left:8px}
+      .hydraulic-right{right:8px;width:120px}
+      .hydraulic-connector{left:90px;right:120px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">⚙️</div>
+        <div>Fisika Interaktif</div>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-pill" href="#materi">Materi</a>
+        <a class="nav-pill" href="#simulasi">Simulasi</a>
+        <a class="nav-pill" href="#konversi">Konversi</a>
+        <a class="nav-pill" href="#latihan">Latihan Soal</a>
+        <a class="nav-pill" href="#refleksi">Refleksi</a>
+        <a class="nav-pill" href="#kesimpulan">Kesimpulan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <span class="badge" style="background:rgba(255,255,255,.18); color:#fff;">Materi Fluida</span>
+              <h1>Gaya Pascal</h1>
+              <p>
+                Tekanan yang diberikan pada zat cair dalam ruang tertutup akan diteruskan sama besar ke segala arah.
+                Yuk pelajari konsep, persamaan, penerapan, simulasi, konversi satuan, dan kuis interaktif tentang Hukum Pascal.
+              </p>
+              <div class="hero-actions">
+                <a class="btn-primary" href="#materi">Mulai Belajar</a>
+                <a class="btn-secondary" href="#simulasi">Coba Simulasi</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="pascal-visual" aria-hidden="true">
+                <div class="press-system">
+                  <div class="cylinder-left">
+                    <div class="fluid left"></div>
+                    <div class="piston left">
+                      <div class="rod left"></div>
+                      <div class="load left">F₁</div>
+                    </div>
+                  </div>
+                  <div class="connector">
+                    <div class="fluid connector"></div>
+                  </div>
+                  <div class="cylinder-right">
+                    <div class="fluid right"></div>
+                    <div class="piston right">
+                      <div class="rod right"></div>
+                      <div class="load right">F₂</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pendahuluan">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Pendahuluan</h2>
+          <p class="section-subtitle">
+            Mengenal Hukum Pascal dan mengapa konsep ini penting dalam berbagai alat di sekitar kita.
+          </p>
+
+          <div class="grid-2">
+            <div class="mini-card">
+              <h3>💡 Apa itu Gaya Pascal?</h3>
+              <p>
+                Gaya Pascal berkaitan dengan Hukum Pascal, yaitu prinsip bahwa tekanan yang diberikan pada zat cair
+                dalam ruang tertutup akan diteruskan sama besar ke segala arah.
+              </p>
+              <p>
+                Karena tekanan diteruskan merata, gaya kecil pada penampang kecil dapat menghasilkan gaya lebih besar
+                pada penampang yang lebih luas.
+              </p>
+            </div>
+            <div class="mini-card">
+              <h3>📘 Mengapa penting dipelajari?</h3>
+              <p>
+                Konsep ini sangat berguna untuk memahami cara kerja dongkrak hidrolik, rem hidrolik, kursi hidrolik,
+                lift mobil, dan berbagai sistem berbasis fluida.
+              </p>
+              <p>
+                Dengan memahami prinsip Pascal, siswa dapat melihat bagaimana fisika membantu mempermudah pekerjaan manusia.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:18px;">
+            <div class="mini-card">
+              <h3>🚗 Dongkrak Hidrolik</h3>
+              <p>Gaya kecil pada piston kecil dapat mengangkat mobil melalui piston besar.</p>
+            </div>
+            <div class="mini-card">
+              <h3>🛞 Rem Hidrolik</h3>
+              <p>Tekanan dari pedal rem diteruskan ke seluruh sistem sehingga kendaraan dapat berhenti.</p>
+            </div>
+            <div class="mini-card">
+              <h3>💺 Kursi Hidrolik</h3>
+              <p>Tinggi kursi dapat diatur dengan memanfaatkan tekanan fluida dalam sistem tertutup.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="materi">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Materi Inti</h2>
+          <p class="section-subtitle">
+            Penjelasan lengkap, ringkas, dan mudah dipahami tentang Gaya Pascal.
+          </p>
+
+          <div class="mini-card" style="margin-bottom:18px;">
+            <span class="badge">a. Pengertian</span>
+            <h3>Pengertian Hukum Pascal</h3>
+            <p>
+              Hukum Pascal menyatakan bahwa tekanan yang diberikan kepada zat cair di dalam ruang tertutup
+              akan diteruskan sama besar ke segala arah.
+            </p>
+            <p>
+              Prinsip ini memungkinkan gaya pada satu piston diteruskan ke piston lain sehingga menghasilkan
+              keuntungan mekanis pada sistem hidrolik.
+            </p>
+          </div>
+
+          <div class="mini-card" style="margin-bottom:18px;">
+            <span class="badge">b. Persamaan Utama</span>
+            <h3>Rumus Hukum Pascal</h3>
+            <div class="formula-box">
+              <div>Persamaan tekanan</div>
+              <div class="formula">P = F / A</div>
+              <div class="small-note" style="color:rgba(255,255,255,.85);">
+                Tekanan adalah gaya per satuan luas.
+              </div>
+
+              <div class="formula-desc">
+                <div class="formula-item"><strong>P</strong> = tekanan</div>
+                <div class="formula-item"><strong>F</strong> = gaya</div>
+                <div class="formula-item"><strong>A</strong> = luas penampang</div>
+                <div class="formula-item"><strong>Satuan tekanan</strong> = Pascal (Pa)</div>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <div>Persamaan Pascal pada sistem hidrolik</div>
+              <div class="formula">F₁ / A₁ = F₂ / A₂</div>
+              <div class="small-note" style="color:rgba(255,255,255,.85);">
+                Karena tekanan sama, maka perbandingan gaya dan luas penampang juga sama.
+              </div>
+
+              <div class="formula-desc">
+                <div class="formula-item"><strong>F₁</strong> = gaya pada piston kecil</div>
+                <div class="formula-item"><strong>A₁</strong> = luas penampang piston kecil</div>
+                <div class="formula-item"><strong>F₂</strong> = gaya pada piston besar</div>
+                <div class="formula-item"><strong>A₂</strong> = luas penampang piston besar</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-bottom:18px;">
+            <span class="badge">c. Makna Persamaan</span>
+            <h3>Makna Fisis Hukum Pascal</h3>
+            <p>
+              Jika luas penampang keluaran lebih besar daripada luas penampang masukan, maka gaya keluaran
+              juga akan lebih besar. Inilah alasan mengapa alat hidrolik dapat memperbesar gaya.
+            </p>
+            <p>
+              Namun, meskipun gaya dapat diperbesar, perpindahan piston keluaran biasanya lebih kecil daripada
+              perpindahan piston masukan. Jadi, alat hidrolik memberi keuntungan pada gaya, tetapi bukan berarti
+              energi muncul begitu saja.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="mini-card">
+              <span class="badge">d. Faktor yang Memengaruhi</span>
+              <h3>Faktor pada Sistem Pascal</h3>
+              <ul class="clean">
+                <li><strong>Gaya masukan (F₁):</strong> semakin besar gaya awal, semakin besar tekanan yang diberikan.</li>
+                <li><strong>Luas penampang kecil (A₁):</strong> memengaruhi besar tekanan awal.</li>
+                <li><strong>Luas penampang besar (A₂):</strong> memengaruhi besar gaya keluaran.</li>
+                <li><strong>Sistem fluida tertutup:</strong> tekanan harus diteruskan sempurna dalam ruang tertutup.</li>
+              </ul>
+            </div>
+
+            <div class="mini-card">
+              <span class="badge">e. Ciri-ciri</span>
+              <h3>Ciri-ciri Penerapan Hukum Pascal</h3>
+              <ul class="clean">
+                <li>Menggunakan zat cair dalam ruang tertutup.</li>
+                <li>Tekanan diteruskan sama besar ke segala arah.</li>
+                <li>Dapat memperbesar gaya keluaran.</li>
+                <li>Digunakan pada alat angkat dan alat pengereman.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top:18px;">
+            <span class="badge">f. Penerapan Konsep Hukum Pascal</span>
+            <h3>Penerapan Lebih Detail dalam Kehidupan Sehari-hari</h3>
+            <div class="example-list">
+              <div class="example-item">
+                <h4>🚗 Dongkrak Hidrolik</h4>
+                <p>
+                  Dongkrak hidrolik bekerja dengan dua piston yang dihubungkan oleh fluida. Saat pengguna menekan piston kecil,
+                  tekanan yang dihasilkan diteruskan ke piston besar. Karena luas penampang piston besar lebih besar,
+                  maka gaya yang dihasilkan juga jauh lebih besar.
+                </p>
+                <p>
+                  Itulah sebabnya mobil yang massanya besar tetap dapat diangkat dengan gaya tangan yang relatif kecil.
+                  Alat ini sangat membantu di bengkel maupun saat mengganti ban kendaraan.
+                </p>
+              </div>
+
+              <div class="example-item">
+                <h4>🛞 Rem Hidrolik</h4>
+                <p>
+                  Pada rem hidrolik, ketika pengemudi menekan pedal rem, gaya tersebut menghasilkan tekanan pada minyak rem.
+                  Tekanan ini diteruskan melalui pipa ke piston pada tiap roda.
+                </p>
+                <p>
+                  Karena tekanan diteruskan sama besar, maka pengereman dapat bekerja serempak pada semua roda.
+                  Hasilnya, kendaraan dapat berhenti dengan lebih efektif, stabil, dan aman.
+                </p>
+              </div>
+
+              <div class="example-item">
+                <h4>🏗️ Lift Hidrolik Bengkel</h4>
+                <p>
+                  Lift hidrolik di bengkel mobil digunakan untuk mengangkat kendaraan ke posisi lebih tinggi agar bagian bawah
+                  mobil mudah diperiksa atau diperbaiki.
+                </p>
+                <p>
+                  Dengan menekan piston kecil, fluida meneruskan tekanan ke piston besar yang menopang mobil.
+                  Karena luas piston besar sangat luas, gaya angkat yang dihasilkan pun sangat besar.
+                </p>
+              </div>
+
+              <div class="example-item">
+                <h4>💺 Kursi Hidrolik</h4>
+                <p>
+                  Kursi hidrolik pada salon, klinik, atau kursi dokter gigi memanfaatkan tekanan fluida untuk menaikkan
+                  dan menurunkan kursi secara halus.
+                </p>
+                <p>
+                  Mekanisme ini memudahkan penyesuaian tinggi kursi sesuai kebutuhan pengguna dan memberikan kenyamanan
+                  karena gerakannya lebih stabil.
+                </p>
+              </div>
+
+              <div class="example-item">
+                <h4>🏭 Mesin Press Hidrolik</h4>
+                <p>
+                  Mesin press hidrolik digunakan di industri untuk menekan, membentuk, atau memotong bahan logam dan bahan lain.
+                  Gaya kecil pada bagian penggerak dapat menghasilkan gaya sangat besar pada bagian penekan.
+                </p>
+                <p>
+                  Hal ini memungkinkan pekerjaan berat dilakukan lebih cepat, lebih kuat, dan lebih presisi dibandingkan
+                  jika hanya mengandalkan tenaga manual.
+                </p>
+              </div>
+
+              <div class="example-item">
+                <h4>🩺 Peralatan Medis dan Industri</h4>
+                <p>
+                  Prinsip Pascal juga diterapkan pada berbagai alat medis dan alat industri yang memerlukan transfer tekanan
+                  secara merata dalam sistem tertutup.
+                </p>
+                <p>
+                  Contohnya adalah meja operasi tertentu, alat pengangkat beban, dan sistem kontrol hidrolik pada alat berat.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top:18px;">
+            <span class="badge">g. Inti Konsep Penerapan</span>
+            <h3>Mengapa Hukum Pascal Sangat Berguna?</h3>
+            <p>
+              Inti manfaat Hukum Pascal adalah <strong>memperbesar gaya</strong> tanpa harus memberi gaya awal yang sangat besar.
+              Selama tekanan diberikan pada zat cair dalam ruang tertutup, tekanan itu akan diteruskan ke semua bagian fluida.
+            </p>
+            <p>
+              Jika tekanan yang sama bekerja pada penampang yang lebih besar, maka gaya yang dihasilkan juga menjadi lebih besar.
+              Inilah alasan mengapa sistem hidrolik banyak dipakai pada alat-alat yang memerlukan tenaga besar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="simulasi">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Simulasi Interaktif</h2>
+          <p class="section-subtitle">
+            Atur gaya masukan dan luas penampang untuk melihat bagaimana gaya keluaran berubah pada sistem Pascal.
+          </p>
+
+          <div class="sim-grid">
+            <div class="sim-panel">
+              <div class="machine-wrap">
+                <div class="machine">
+                  <div class="hydraulic-left">
+                    <div class="liquid left"></div>
+                    <div class="sim-piston left" id="simPistonLeft">
+                      <div class="sim-rod left"></div>
+                      <div class="force-block" id="forceInLabel">F₁ = 100 N</div>
+                      <div class="arrow">↓</div>
+                    </div>
+                  </div>
+
+                  <div class="hydraulic-connector">
+                    <div class="liquid connector"></div>
+                  </div>
+
+                  <div class="hydraulic-right">
+                    <div class="liquid right"></div>
+                    <div class="sim-piston right" id="simPistonRight">
+                      <div class="sim-rod right"></div>
+                      <div class="output-block" id="forceOutLabel">F₂ = 400 N</div>
+                      <div class="arrow">↑</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-panel">
+              <div class="range-group">
+                <label for="forceRange">
+                  <span>Gaya masukan (F₁)</span>
+                  <strong><span id="forceValue">100</span> N</strong>
+                </label>
+                <input type="range" id="forceRange" min="10" max="500" step="10" value="100">
+              </div>
+
+              <div class="range-group">
+                <label for="area1Range">
+                  <span>Luas penampang kecil (A₁)</span>
+                  <strong><span id="area1Value">5</span> cm²</strong>
+                </label>
+                <input type="range" id="area1Range" min="1" max="20" step="1" value="5">
+              </div>
+
+              <div class="range-group">
+                <label for="area2Range">
+                  <span>Luas penampang besar (A₂)</span>
+                  <strong><span id="area2Value">20</span> cm²</strong>
+                </label>
+                <input type="range" id="area2Range" min="5" max="100" step="1" value="20">
+              </div>
+
+              <div class="result-box">
+                <div class="result-item">
+                  <span>Tekanan fluida (P = F₁/A₁)</span>
+                  <strong><span id="pressurePascalValue">200000</span> Pa</strong>
+                </div>
+                <div class="result-item">
+                  <span>Gaya keluaran (F₂)</span>
+                  <strong><span id="forceOutputValue">400</span> N</strong>
+                </div>
+                <div class="result-item">
+                  <span>Keuntungan mekanis</span>
+                  <strong><span id="mechanicalGainValue">4</span> kali</strong>
+                </div>
+                <div class="result-item">
+                  <span>Interpretasi</span>
+                  <span class="status medium" id="pascalStatus">Perbesaran sedang</span>
+                </div>
+              </div>
+
+              <div class="sim-note" id="simExplanation">
+                Gaya masukan pada piston kecil menghasilkan tekanan yang diteruskan ke piston besar. Karena luas penampang besar lebih luas, gaya keluarannya juga menjadi lebih besar.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px;">
+            <div class="sim-panel">
+              <h3 style="margin-top:0;color:var(--primary-dark);">Simulasi Aplikasi: Dongkrak Hidrolik</h3>
+              <p>
+                Anggap piston besar menopang kendaraan. Saat rasio luas penampang semakin besar,
+                maka gaya keluaran yang mampu mengangkat beban kendaraan juga semakin besar.
+              </p>
+              <div class="result-box">
+                <div class="result-item">
+                  <span>Estimasi beban yang bisa diangkat</span>
+                  <strong><span id="liftMassValue">40.8</span> kg</strong>
+                </div>
+                <div class="result-item">
+                  <span>Kondisi alat</span>
+                  <strong id="liftCondition">Cukup untuk beban ringan</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-panel">
+              <h3 style="margin-top:0;color:var(--primary-dark);">Simulasi Aplikasi: Rem Hidrolik</h3>
+              <p>
+                Pada rem hidrolik, tekanan dari pedal diteruskan ke beberapa piston pengerem. Semakin besar tekanan,
+                semakin kuat gaya tekan kampas rem pada cakram atau tromol.
+              </p>
+              <div class="result-box">
+                <div class="result-item">
+                  <span>Tingkat respons rem</span>
+                  <strong id="brakeResponse">Sedang</strong>
+                </div>
+                <div class="result-item">
+                  <span>Saran pembacaan</span>
+                  <strong id="brakeAdvice">Tekanan sudah cukup untuk pengereman normal.</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="small-note" style="margin-top:14px;">
+            Catatan: 1 cm² = 0,0001 m². Simulasi ini menghitung tekanan dan gaya keluaran secara real-time berdasarkan Hukum Pascal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="konversi">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Fitur Konversi Satuan</h2>
+          <p class="section-subtitle">
+            Gunakan fitur ini untuk mengonversi satuan luas penampang dan satuan tekanan.
+          </p>
+
+          <div class="converter-grid">
+            <div class="converter-box">
+              <h3>📐 Konversi Satuan Luas</h3>
+              <div class="converter-row">
+                <input type="number" id="areaInput" placeholder="Masukkan nilai luas" value="1">
+                <select id="areaFrom">
+                  <option value="mm2">mm²</option>
+                  <option value="cm2" selected>cm²</option>
+                  <option value="m2">m²</option>
+                </select>
+              </div>
+              <div class="converter-row">
+                <select id="areaTo">
+                  <option value="mm2">mm²</option>
+                  <option value="cm2">cm²</option>
+                  <option value="m2" selected>m²</option>
+                </select>
+                <button class="convert-btn" id="convertAreaBtn">Konversi Luas</button>
+              </div>
+              <div class="converter-result" id="areaResult">Hasil konversi akan tampil di sini.</div>
+            </div>
+
+            <div class="converter-box">
+              <h3>🧪 Konversi Satuan Tekanan</h3>
+              <div class="converter-row">
+                <input type="number" id="pressureInput" placeholder="Masukkan nilai tekanan" value="100000">
+                <select id="pressureFrom">
+                  <option value="Pa" selected>Pascal (Pa)</option>
+                  <option value="kPa">Kilopascal (kPa)</option>
+                  <option value="atm">Atmosfer (atm)</option>
+                  <option value="bar">Bar</option>
+                  <option value="mmHg">mmHg</option>
+                </select>
+              </div>
+              <div class="converter-row">
+                <select id="pressureTo">
+                  <option value="Pa">Pascal (Pa)</option>
+                  <option value="kPa" selected>Kilopascal (kPa)</option>
+                  <option value="atm">Atmosfer (atm)</option>
+                  <option value="bar">Bar</option>
+                  <option value="mmHg">mmHg</option>
+                </select>
+                <button class="convert-btn" id="convertPressureBtn">Konversi Tekanan</button>
+              </div>
+              <div class="converter-result" id="pressureResult">Hasil konversi akan tampil di sini.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contoh-soal">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Contoh Soal dan Pembahasan</h2>
+          <p class="section-subtitle">
+            Pelajari langkah penyelesaian soal Gaya Pascal secara bertahap.
+          </p>
+
+          <div class="question-card">
+            <h3>Soal 1: Menghitung gaya keluaran</h3>
+            <div class="steps">
+              <div class="step"><strong>Diketahui:</strong> F₁ = 50 N, A₁ = 5 cm², A₂ = 20 cm²</div>
+              <div class="step"><strong>Ditanya:</strong> Berapa gaya keluaran F₂?</div>
+              <div class="step"><strong>Jawab:</strong> F₁/A₁ = F₂/A₂ → 50/5 = F₂/20 → F₂ = 200 N</div>
+              <div class="step"><strong>Kesimpulan:</strong> Gaya keluaran yang dihasilkan adalah <strong>200 N</strong>.</div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <h3>Soal 2: Menghitung luas penampang besar</h3>
+            <div class="steps">
+              <div class="step"><strong>Diketahui:</strong> F₁ = 80 N, A₁ = 4 cm², F₂ = 400 N</div>
+              <div class="step"><strong>Ditanya:</strong> Berapa A₂?</div>
+              <div class="step"><strong>Jawab:</strong> F₁/A₁ = F₂/A₂ → 80/4 = 400/A₂ → 20 = 400/A₂ → A₂ = 20 cm²</div>
+              <div class="step"><strong>Kesimpulan:</strong> Luas penampang besar adalah <strong>20 cm²</strong>.</div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <h3>Soal 3: Menghitung tekanan pada piston kecil</h3>
+            <div class="steps">
+              <div class="step"><strong>Diketahui:</strong> F₁ = 60 N, A₁ = 3 cm² = 0,0003 m²</div>
+              <div class="step"><strong>Ditanya:</strong> Berapa tekanan P?</div>
+              <div class="step"><strong>Jawab:</strong> P = F/A = 60 / 0,0003 = 200000 Pa</div>
+              <div class="step"><strong>Kesimpulan:</strong> Tekanan pada piston kecil adalah <strong>200000 Pa</strong>.</div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <h3>Soal 4: Membandingkan dua sistem Pascal</h3>
+            <div class="steps">
+              <div class="step"><strong>Diketahui:</strong> Sistem A memiliki A₂/A₁ = 3, sistem B memiliki A₂/A₁ = 5</div>
+              <div class="step"><strong>Ditanya:</strong> Sistem mana menghasilkan perbesaran gaya lebih besar?</div>
+              <div class="step"><strong>Jawab:</strong> Perbesaran gaya mengikuti perbandingan luas penampang. Sistem B memiliki rasio lebih besar.</div>
+              <div class="step"><strong>Kesimpulan:</strong> <strong>Sistem B</strong> menghasilkan gaya keluaran lebih besar dibanding sistem A untuk gaya masukan yang sama.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="latihan">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Latihan Soal Interaktif</h2>
+          <p class="section-subtitle">
+            Jawab 5 soal pilihan ganda berikut. Setelah memilih jawaban, akan langsung muncul benar atau salah.
+          </p>
+
+          <div class="quiz-wrap">
+            <div class="quiz-badges">
+              <span>📚 Kuis Gaya Pascal</span>
+              <span id="quizCounter">Soal 1 dari 5</span>
+            </div>
+
+            <div class="quiz-progress">
+              <div class="quiz-progress-bar" id="quizProgressBar"></div>
+            </div>
+
+            <div class="quiz-card">
+              <h3 id="quizQuestion">Memuat soal...</h3>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="feedback" id="quizFeedback"></div>
+              <button class="next-btn" id="nextQuestionBtn" style="display:none;">Soal Berikutnya</button>
+
+              <div class="score-box" id="scoreBox">
+                <div class="badge">Hasil Akhir</div>
+                <div class="score-number"><span id="scoreValue">0</span>/5</div>
+                <p id="scoreMessage"></p>
+                <button class="btn-reset" id="resetQuizBtn">Ulangi Latihan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="refleksi">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Refleksi Pembelajaran</h2>
+          <p class="section-subtitle">
+            Tuliskan hasil refleksi belajarmu agar pemahaman semakin kuat.
+          </p>
+
+          <div class="reflection-grid">
+            <div class="reflection-box">
+              <h3>Pertanyaan Refleksi</h3>
+              <ul class="clean">
+                <li>Apa hal baru yang saya pelajari hari ini tentang Hukum Pascal?</li>
+                <li>Mengapa gaya keluaran dapat lebih besar daripada gaya masukan?</li>
+                <li>Di mana saya menemukan penerapan Hukum Pascal dalam kehidupan sehari-hari?</li>
+                <li>Bagian mana yang masih perlu saya pahami lagi?</li>
+              </ul>
+            </div>
+            <div class="reflection-box">
+              <h3>Tuliskan Refleksimu</h3>
+              <textarea id="reflectionText" placeholder="Tulis refleksi belajar kamu di sini..."></textarea>
+              <button class="save-reflection-btn" id="saveReflectionBtn">Simpan Refleksi</button>
+              <div class="reflection-status" id="reflectionStatus">Refleksi berhasil disimpan di browser ini.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kesimpulan">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title">Kesimpulan</h2>
+          <p class="section-subtitle">
+            Ringkasan inti materi Gaya Pascal.
+          </p>
+
+          <div class="summary-points">
+            <div class="summary-point">
+              <div class="summary-icon">1</div>
+              <div>Hukum Pascal menyatakan bahwa tekanan pada zat cair dalam ruang tertutup diteruskan sama besar ke segala arah.</div>
+            </div>
+            <div class="summary-point">
+              <div class="summary-icon">2</div>
+              <div>Persamaan dasar tekanan adalah <strong>P = F/A</strong>.</div>
+            </div>
+            <div class="summary-point">
+              <div class="summary-icon">3</div>
+              <div>Pada sistem hidrolik berlaku <strong>F₁/A₁ = F₂/A₂</strong>.</div>
+            </div>
+            <div class="summary-point">
+              <div class="summary-icon">4</div>
+              <div>Semakin besar luas penampang keluaran, semakin besar gaya keluaran yang dapat dihasilkan.</div>
+            </div>
+            <div class="summary-point">
+              <div class="summary-icon">5</div>
+              <div>Penerapan Hukum Pascal dapat ditemukan pada dongkrak hidrolik, rem hidrolik, lift bengkel, mesin press, dan kursi hidrolik.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Media Pembelajaran Fisika Interaktif</strong><br>
+      <span>Pengembang: Fredynandus Takalamingan, S.Si</span>
+    </div>
+  </footer>
+
+  <button class="btn-top" id="backToTop" aria-label="Kembali ke atas">↑ Atas</button>
+
+  <script>
+    // =========================
+    // SIMULASI GAYA PASCAL
+    // =========================
+    const forceRange = document.getElementById('forceRange');
+    const area1Range = document.getElementById('area1Range');
+    const area2Range = document.getElementById('area2Range');
+
+    const forceValue = document.getElementById('forceValue');
+    const area1Value = document.getElementById('area1Value');
+    const area2Value = document.getElementById('area2Value');
+
+    const pressurePascalValue = document.getElementById('pressurePascalValue');
+    const forceOutputValue = document.getElementById('forceOutputValue');
+    const mechanicalGainValue = document.getElementById('mechanicalGainValue');
+    const pascalStatus = document.getElementById('pascalStatus');
+
+    const forceInLabel = document.getElementById('forceInLabel');
+    const forceOutLabel = document.getElementById('forceOutLabel');
+    const simPistonLeft = document.getElementById('simPistonLeft');
+    const simPistonRight = document.getElementById('simPistonRight');
+    const simExplanation = document.getElementById('simExplanation');
+    const liftMassValue = document.getElementById('liftMassValue');
+    const liftCondition = document.getElementById('liftCondition');
+    const brakeResponse = document.getElementById('brakeResponse');
+    const brakeAdvice = document.getElementById('brakeAdvice');
+
+    function updatePascalSimulation(){
+      const F1 = parseFloat(forceRange.value);
+      const A1cm = parseFloat(area1Range.value);
+      const A2cm = parseFloat(area2Range.value);
+
+      const A1 = A1cm * 0.0001;
+      const A2 = A2cm * 0.0001;
+
+      const pressure = F1 / A1;
+      const F2 = pressure * A2;
+      const gain = F2 / F1;
+      const massLift = F2 / 9.8;
+
+      forceValue.textContent = F1.toFixed(0);
+      area1Value.textContent = A1cm.toFixed(0);
+      area2Value.textContent = A2cm.toFixed(0);
+
+      pressurePascalValue.textContent = pressure.toLocaleString('id-ID', {maximumFractionDigits: 0});
+      forceOutputValue.textContent = F2.toLocaleString('id-ID', {maximumFractionDigits: 0});
+      mechanicalGainValue.textContent = gain.toLocaleString('id-ID', {maximumFractionDigits: 2});
+      liftMassValue.textContent = massLift.toLocaleString('id-ID', {maximumFractionDigits: 1});
+
+      forceInLabel.textContent = `F₁ = ${F1.toFixed(0)} N`;
+      forceOutLabel.textContent = `F₂ = ${F2.toLocaleString('id-ID', {maximumFractionDigits:0})} N`;
+
+      const leftOffset = Math.min(F1 / 12, 26);
+      const rightOffset = Math.min(F2 / 150, 22);
+
+      simPistonLeft.style.top = (46 + leftOffset) + 'px';
+      simPistonRight.style.top = Math.max(8, 22 - rightOffset) + 'px';
+
+      let label = 'Perbesaran rendah';
+      let cls = 'low';
+
+      if(gain >= 2 && gain < 5){
+        label = 'Perbesaran sedang';
+        cls = 'medium';
+      } else if(gain >= 5){
+        label = 'Perbesaran tinggi';
+        cls = 'high';
+      }
+
+      pascalStatus.textContent = label;
+      pascalStatus.className = 'status ' + cls;
+
+      if(gain < 2){
+        simExplanation.textContent = 'Luas penampang keluaran belum jauh lebih besar dari penampang masukan, sehingga gaya keluaran belum bertambah banyak.';
+      } else if(gain < 5){
+        simExplanation.textContent = 'Tekanan dari piston kecil diteruskan merata. Karena luas penampang keluaran lebih besar, gaya keluaran bertambah cukup signifikan.';
+      } else {
+        simExplanation.textContent = 'Rasio luas penampang sangat besar. Akibatnya, gaya kecil pada piston kecil dapat menghasilkan gaya keluaran yang jauh lebih besar pada piston besar.';
+      }
+
+      if(massLift < 50){
+        liftCondition.textContent = 'Cukup untuk beban ringan';
+      } else if(massLift < 200){
+        liftCondition.textContent = 'Cukup untuk beban sedang';
+      } else {
+        liftCondition.textContent = 'Cukup untuk beban berat';
+      }
+
+      if(pressure < 100000){
+        brakeResponse.textContent = 'Rendah';
+        brakeAdvice.textContent = 'Tekanan masih kecil, cocok untuk gambaran pengereman lemah.';
+      } else if(pressure < 300000){
+        brakeResponse.textContent = 'Sedang';
+        brakeAdvice.textContent = 'Tekanan sudah cukup untuk pengereman normal.';
+      } else {
+        brakeResponse.textContent = 'Tinggi';
+        brakeAdvice.textContent = 'Tekanan sangat besar, gaya tekan rem menjadi sangat kuat.';
+      }
+    }
+
+    forceRange.addEventListener('input', updatePascalSimulation);
+    area1Range.addEventListener('input', updatePascalSimulation);
+    area2Range.addEventListener('input', updatePascalSimulation);
+    updatePascalSimulation();
+
+    // =========================
+    // KONVERSI SATUAN LUAS
+    // =========================
+    const areaInput = document.getElementById('areaInput');
+    const areaFrom = document.getElementById('areaFrom');
+    const areaTo = document.getElementById('areaTo');
+    const convertAreaBtn = document.getElementById('convertAreaBtn');
+    const areaResult = document.getElementById('areaResult');
+
+    const areaFactors = {
+      mm2: 0.000001,
+      cm2: 0.0001,
+      m2: 1
+    };
+
+    function convertArea(){
+      const value = parseFloat(areaInput.value);
+      if(isNaN(value)){
+        areaResult.textContent = 'Masukkan nilai luas yang valid.';
+        return;
+      }
+
+      const fromUnit = areaFrom.value;
+      const toUnit = areaTo.value;
+
+      const inSquareMeters = value * areaFactors[fromUnit];
+      const result = inSquareMeters / areaFactors[toUnit];
+
+      areaResult.innerHTML = `${value.toLocaleString('id-ID')} ${fromUnit} = <strong>${result.toLocaleString('id-ID', { maximumFractionDigits: 8 })} ${toUnit}</strong>`;
+    }
+
+    convertAreaBtn.addEventListener('click', convertArea);
+    areaInput.addEventListener('input', convertArea);
+    areaFrom.addEventListener('change', convertArea);
+    areaTo.addEventListener('change', convertArea);
+    convertArea();
+
+    // =========================
+    // KONVERSI SATUAN TEKANAN
+    // =========================
+    const pressureInput = document.getElementById('pressureInput');
+    const pressureFrom = document.getElementById('pressureFrom');
+    const pressureTo = document.getElementById('pressureTo');
+    const convertPressureBtn = document.getElementById('convertPressureBtn');
+    const pressureResult = document.getElementById('pressureResult');
+
+    const pressureFactors = {
+      Pa: 1,
+      kPa: 1000,
+      atm: 100000,
+      bar: 100000,
+      mmHg: 133.322
+    };
+
+    function convertPressure(){
+      const value = parseFloat(pressureInput.value);
+      if(isNaN(value)){
+        pressureResult.textContent = 'Masukkan nilai tekanan yang valid.';
+        return;
+      }
+
+      const fromUnit = pressureFrom.value;
+      const toUnit = pressureTo.value;
+
+      const inPa = value * pressureFactors[fromUnit];
+      const result = inPa / pressureFactors[toUnit];
+
+      pressureResult.innerHTML = `${value.toLocaleString('id-ID')} ${fromUnit} = <strong>${result.toLocaleString('id-ID', { maximumFractionDigits: 6 })} ${toUnit}</strong>`;
+    }
+
+    convertPressureBtn.addEventListener('click', convertPressure);
+    pressureInput.addEventListener('input', convertPressure);
+    pressureFrom.addEventListener('change', convertPressure);
+    pressureTo.addEventListener('change', convertPressure);
+    convertPressure();
+
+    // =========================
+    // KUIS INTERAKTIF
+    // =========================
+    const quizData = [
+      {
+        question: '1. Hukum Pascal berlaku pada ...',
+        options: [
+          'zat padat dalam ruang terbuka',
+          'zat cair dalam ruang tertutup',
+          'gas bebas di udara',
+          'semua benda tanpa syarat'
+        ],
+        answer: 1,
+        explanation: 'Benar! Hukum Pascal berlaku pada zat cair dalam ruang tertutup.'
+      },
+      {
+        question: '2. Persamaan Hukum Pascal yang benar adalah ...',
+        options: [
+          'F₁ × A₁ = F₂ × A₂',
+          'F₁ / A₁ = F₂ / A₂',
+          'F₁ + A₁ = F₂ + A₂',
+          'A₁ / F₁ = A₂ × F₂'
+        ],
+        answer: 1,
+        explanation: 'Benar! Pada sistem Pascal berlaku F₁/A₁ = F₂/A₂.'
+      },
+      {
+        question: '3. Jika luas penampang keluaran lebih besar, maka gaya keluaran akan ...',
+        options: [
+          'lebih kecil',
+          'tetap sama',
+          'lebih besar',
+          'menjadi nol'
+        ],
+        answer: 2,
+        explanation: 'Benar! Luas penampang yang lebih besar menghasilkan gaya keluaran yang lebih besar.'
+      },
+      {
+        question: '4. Contoh penerapan Hukum Pascal adalah ...',
+        options: [
+          'termometer',
+          'dongkrak hidrolik',
+          'cermin datar',
+          'jam pasir'
+        ],
+        answer: 1,
+        explanation: 'Benar! Dongkrak hidrolik adalah contoh utama penerapan Hukum Pascal.'
+      },
+      {
+        question: '5. Besaran yang menyatakan gaya per satuan luas adalah ...',
+        options: [
+          'massa',
+          'energi',
+          'tekanan',
+          'volume'
+        ],
+        answer: 2,
+        explanation: 'Benar! Tekanan adalah gaya per satuan luas.'
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+    const quizCounter = document.getElementById('quizCounter');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const scoreBox = document.getElementById('scoreBox');
+    const scoreValue = document.getElementById('scoreValue');
+    const scoreMessage = document.getElementById('scoreMessage');
+    const resetQuizBtn = document.getElementById('resetQuizBtn');
+
+    function renderQuestion(){
+      answered = false;
+      const q = quizData[currentQuestion];
+      quizQuestion.textContent = q.question;
+      quizOptions.innerHTML = '';
+      quizFeedback.className = 'feedback';
+      quizFeedback.style.display = 'none';
+      quizFeedback.textContent = '';
+      nextQuestionBtn.style.display = 'none';
+      scoreBox.classList.remove('show');
+
+      quizCounter.textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+      quizProgressBar.style.width = `${(currentQuestion / quizData.length) * 100}%`;
+
+      q.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-btn';
+        button.textContent = option;
+        button.addEventListener('click', () => handleAnswer(index, button));
+        quizOptions.appendChild(button);
+      });
+    }
+
+    function handleAnswer(selectedIndex, selectedButton){
+      if(answered) return;
+      answered = true;
+
+      const q = quizData[currentQuestion];
+      const optionButtons = document.querySelectorAll('.option-btn');
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if(idx === q.answer) btn.classList.add('correct');
+      });
+
+      if(selectedIndex === q.answer){
+        score++;
+        quizFeedback.textContent = '✅ Benar! ' + q.explanation;
+        quizFeedback.className = 'feedback success show';
+      } else {
+        selectedButton.classList.add('wrong');
+        quizFeedback.textContent = '❌ Jawaban kurang tepat. Jawaban yang benar: ' + q.options[q.answer] + '.';
+        quizFeedback.className = 'feedback error show';
+      }
+
+      if(currentQuestion < quizData.length - 1){
+        nextQuestionBtn.style.display = 'inline-block';
+      } else {
+        showFinalScore();
+      }
+
+      quizProgressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    }
+
+    function showFinalScore(){
+      scoreValue.textContent = score;
+
+      let message = '';
+      if(score <= 2){
+        message = 'Tetap semangat, kamu perlu belajar lagi agar pemahamanmu tentang Gaya Pascal semakin kuat.';
+      } else if(score <= 4){
+        message = 'Bagus! Pemahamanmu sudah cukup baik, terus tingkatkan lagi.';
+      } else {
+        message = 'Sangat baik! Kamu sudah memahami materi Gaya Pascal dengan sangat baik.';
+      }
+
+      scoreMessage.textContent = message;
+      scoreBox.classList.add('show');
+      nextQuestionBtn.style.display = 'none';
+      quizCounter.textContent = 'Kuis selesai';
+    }
+
+    nextQuestionBtn.addEventListener('click', () => {
+      currentQuestion++;
+      renderQuestion();
+    });
+
+    resetQuizBtn.addEventListener('click', () => {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    // =========================
+    // REFLEKSI
+    // =========================
+    const reflectionText = document.getElementById('reflectionText');
+    const saveReflectionBtn = document.getElementById('saveReflectionBtn');
+    const reflectionStatus = document.getElementById('reflectionStatus');
+
+    const savedReflection = localStorage.getItem('refleksi_gaya_pascal');
+    if(savedReflection){
+      reflectionText.value = savedReflection;
+    }
+
+    saveReflectionBtn.addEventListener('click', () => {
+      localStorage.setItem('refleksi_gaya_pascal', reflectionText.value);
+      reflectionStatus.style.display = 'block';
+      setTimeout(() => {
+        reflectionStatus.style.display = 'none';
+      }, 2200);
+    });
+
+    // =========================
+    // TOMBOL KEMBALI KE ATAS
+    // =========================
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 400){
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
